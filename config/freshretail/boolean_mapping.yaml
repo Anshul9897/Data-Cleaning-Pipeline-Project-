@@ -1,0 +1,19 @@
+# Boolean normalization configuration
+target_columns:
+  - "promo_flag"
+  - "stockout_flag"
+  - "holiday_flag"
+true_values:
+  - "yes"
+  - "y"
+  - "true"
+  - "1"
+  - "yes"
+false_values:
+  - "no"
+  - "n"
+  - "false"
+  - "0"
+  - "no"
+output_true: "Yes"
+output_false: "No"

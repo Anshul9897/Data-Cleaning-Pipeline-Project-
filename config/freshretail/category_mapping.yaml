@@ -1,0 +1,17 @@
+# Category normalization mappings
+target_column: "category"
+mappings:
+  "food": "Food & Drinks"
+  "beverages": "Beverages"
+  "snacks": "Snacks"
+  "dairy": "Dairy"
+  "frozen": "Frozen"
+  "bulk": "Bulk"
+  "fresh produce": "Fresh Produce"
+  "bakery": "Bakery"
+  "household": "Household"
+  "personal care": "Personal Care"
+  "staples": "Staples"
+  "sauces": "Staples"
+  "f&d": "Food & Drinks"
+  "food & drinks": "Food & Drinks"

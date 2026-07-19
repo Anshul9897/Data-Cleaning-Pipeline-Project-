@@ -1,0 +1,17 @@
+Units_Sold:
+  min: 1
+  severity: "High"
+  on_failure: "convert_to_absolute"
+Avg_Selling_Price:
+  min: 0.0001
+  severity: "High"
+"Discount_%":
+  min: 0
+  max: 100
+  severity: "High"
+Unit_Cost:
+  min: 0.0001
+  severity: "High"
+Marketing_Spend:
+  min: 0
+  severity: "High"

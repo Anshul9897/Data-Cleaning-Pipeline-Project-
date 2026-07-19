@@ -1,0 +1,112 @@
+# Validation and cleaning rule constraints
+unique_keys:
+  - "transaction_id"
+
+types:
+  transaction_id: "string"
+  transaction_date: "date"
+  reporting_period: "string"
+  store_id: "string"
+  store_name: "string"
+  product_id: "string"
+  product_name: "string"
+  category: "string"
+  sales_channel: "string"
+  quantity: "integer"
+  unit_type: "string"
+  unit_price: "float"
+  revenue: "float"
+  promo_flag: "string"
+  stockout_flag: "string"
+  holiday_flag: "string"
+
+date_formatting:
+  target_columns:
+    - "transaction_date"
+  output_format: "%Y-%m-%d"
+
+reporting_period_normalization:
+  target_column: "reporting_period"
+  patterns:
+    - match: "^(FY)?(20)?23$"
+      replace: "FY2023"
+    - match: "^(FY)?(20)?24$"
+      replace: "FY2024"
+    - match: "^(FY)?(20)?25$"
+      replace: "FY2025"
+    - match: "^(FY)?(20)?26$"
+      replace: "FY2026"
+    - match: "Financial Year 2024"
+      replace: "FY2024"
+
+currency_stripping:
+  target_columns:
+    - "unit_price"
+  chars_to_remove: ["£", "", "$", " ", ","]
+
+string_numbers:
+  target_columns:
+    - "quantity"
+  word_to_num:
+    "ten": 10
+    "five": 5
+    "zero": 0
+
+numeric_boundaries:
+  quantity:
+    min: 1
+    on_failure: "convert_to_absolute"
+
+regex_validation:
+  transaction_id:
+    pattern: "^TXN-\\d{5}$"
+    severity: "High"
+    message: "Invalid transaction ID format"
+  product_id:
+    pattern: "^PRD-\\d{3}$"
+    severity: "Medium"
+    message: "Invalid product ID format"
+  store_id:
+    pattern: "^ST-\\d{3}$"
+    severity: "Medium"
+    message: "Invalid store ID format"
+
+cross_sheet_references:
+  - reference_sheet: "Product_Master"
+    reference_key: "Product_ID"
+    local_key: "product_id"
+    alignments:
+      - local_field: "product_name"
+        reference_field: "Product_Name"
+      - local_field: "category"
+        reference_field: "Category"
+  - reference_sheet: "Store_Master"
+    reference_key: "Store_ID_Master"
+    local_key: "store_id"
+    alignments:
+      - local_field: "store_name"
+        reference_field: "Store_Name_Standard"
+    enrichments:
+      - local_field: "region"
+        reference_field: "Region"
+
+mathematical_formulas:
+  - formula_name: "Revenue Validation"
+    target_column: "revenue"
+    expression: "quantity * unit_price"
+    precision: 2
+    on_mismatch: "recalculate"
+
+quality_scoring:
+  duplicate: 2.0
+  arithmetic_mismatch: 1.0
+  normalization: 0.5
+  missing_value: 5.0
+  regex_failure: 1.0
+  unresolved_reference: 5.0
+
+dashboard_filters:
+  - "region"
+  - "store_name"
+  - "category"
+  - "sales_channel"

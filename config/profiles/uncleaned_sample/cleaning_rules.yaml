@@ -1,0 +1,34 @@
+deduplicate_rows: true
+remove_empty_rows: true
+trim_whitespace: true
+collapse_spaces: true
+remove_hidden_chars: true
+null_values_normalization: ["", "null", "n/a", "na", "-", "nan", "none"]
+date_formatting:
+  target_columns:
+    - "Period"
+  output_format: "%Y-%m-%d"
+month_normalization:
+  target_column: "Month"
+  output_format: "short"
+percentage_normalization:
+  target_columns:
+    - "Discount_%"
+  target_scale: 100
+boolean_normalization:
+  target_columns:
+    - "Promo_Flag"
+  true_values: ["yes", "y", "true", "1"]
+  false_values: ["no", "n", "false", "0"]
+  output_true: "Yes"
+  output_false: "No"
+casing_normalization:
+  Region: "Title"
+  Channel: "Title"
+  Customer_Segment: "Title"
+  SKU_ID: "UPPER"
+  Promo_Flag: "Title"
+duplicate_detection:
+  - column: "SKU_ID"
+    severity: "Low"
+    message: "Duplicate SKU_ID detected"

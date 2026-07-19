@@ -1,0 +1,56 @@
+deduplicate_rows: true
+remove_empty_rows: true
+trim_whitespace: true
+collapse_spaces: true
+remove_hidden_chars: true
+null_values_normalization: ["", "null", "n/a", "na", "-", "nan", "none"]
+date_formatting:
+  target_columns:
+    - "transaction_date"
+  output_format: "%Y-%m-%d"
+reporting_period_normalization:
+  target_column: "reporting_period"
+  patterns:
+    - match: "^(FY)?(20)?23$"
+      replace: "FY2023"
+    - match: "^(FY)?(20)?24$"
+      replace: "FY2024"
+    - match: "^(FY)?(20)?25$"
+      replace: "FY2025"
+    - match: "^(FY)?(20)?26$"
+      replace: "FY2026"
+    - match: "Financial Year 2024"
+      replace: "FY2024"
+currency_stripping:
+  target_columns:
+    - "unit_price"
+  chars_to_remove: ["£", "$", " ", ","]
+string_numbers:
+  target_columns:
+    - "quantity"
+  word_to_num:
+    "ten": 10
+    "five": 5
+    "zero": 0
+boolean_normalization:
+  target_columns:
+    - "promo_flag"
+    - "stockout_flag"
+    - "holiday_flag"
+  true_values: ["yes", "y", "true", "1"]
+  false_values: ["no", "n", "false", "0"]
+  output_true: "Yes"
+  output_false: "No"
+regex_validation:
+  transaction_id:
+    pattern: "^TXN-\\d{5}$"
+    severity: "High"
+    message: "Invalid transaction ID format"
+  product_id:
+    pattern: "^PRD-\\d{3}$"
+    severity: "Medium"
+    message: "Invalid product ID format"
+  store_id:
+    pattern: "^ST-\\d{3}$"
+    severity: "Medium"
+    message: "Invalid store ID format"

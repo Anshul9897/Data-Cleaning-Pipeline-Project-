@@ -1,0 +1,4 @@
+Region: ["North", "South", "East", "West", "Midwest", "Northeast", "Southeast", "Southwest"]
+Channel: ["Online", "Retail", "Direct Sales", "Distributor"]
+Customer_Segment: ["Student", "Enterprise", "SME", "Retail Customer"]
+Promo_Flag: ["Yes", "No"]

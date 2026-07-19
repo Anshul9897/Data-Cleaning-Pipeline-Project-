@@ -1,0 +1,4 @@
+revenue:
+  formula: "quantity * unit_price"
+  precision: 2
+  on_mismatch: "recalculate"

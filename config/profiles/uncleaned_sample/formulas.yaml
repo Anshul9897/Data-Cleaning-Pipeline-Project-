@@ -1,0 +1,21 @@
+Gross_Revenue:
+  formula: "Units_Sold * Avg_Selling_Price"
+  precision: 2
+  on_mismatch: "recalculate"
+Net_Revenue:
+  # Using safe auto-detection just in case
+  formula: "Gross_Revenue * (1 - (Discount_% / 100 if Discount_% > 1.0 else Discount_%))"
+  precision: 2
+  on_mismatch: "recalculate"
+Total_Cost:
+  formula: "Units_Sold * Unit_Cost"
+  precision: 2
+  on_mismatch: "recalculate"
+Gross_Margin:
+  formula: "Net_Revenue - Total_Cost"
+  precision: 2
+  on_mismatch: "recalculate"
+"Gross_Margin_%":
+  formula: "((Gross_Margin / Net_Revenue) * 100) if Net_Revenue != 0 else 0.0"
+  precision: 2
+  on_mismatch: "recalculate"

@@ -1,0 +1,3 @@
+quantity:
+  min: 1
+  on_failure: "convert_to_absolute"

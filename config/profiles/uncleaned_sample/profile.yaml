@@ -1,0 +1,14 @@
+name: "Uncleaned Sample"
+target_sheet: "Sheet1"
+quality_scoring:
+  duplicate: 2.0
+  arithmetic_mismatch: 1.0
+  normalization: 0.5
+  missing_value: 5.0
+  regex_failure: 1.0
+  unresolved_reference: 5.0
+dashboard_filters:
+  - "Region"
+  - "Channel"
+  - "Customer_Segment"
+  - "Promo_Flag"
